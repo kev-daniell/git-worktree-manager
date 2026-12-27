@@ -95,6 +95,22 @@ Once installed, you can use the `wtmg` command to manage your worktrees.
 | `list` | `l` | Lists all managed worktrees. |
 | `delete <name>` | `d`, `rm` | Removes a managed worktree. Use `--workspace` or `-w` to close the workspace window and `--branch` or `-b` to delete the git branch. |
 | `set-workspace <provider>` | `sw` | Sets the default workspace provider (e.g. `tmux`, `none`). |
+| `completion` | | Prints the shell completion script. See [Tab Completion](#tab-completion). |
+
+## Tab Completion
+
+`wtmg` can complete commands, options, and the names of existing worktrees. For example,
+`wtmg delete my-<TAB>` completes to `wtmg delete my-feature`.
+
+Add the line for your shell to its startup file, then open a new terminal:
+
+```bash
+# zsh: ~/.zshrc (after compinit)
+source <(SHELL=zsh wtmg completion)
+
+# bash 4 or later: ~/.bashrc
+source <(SHELL=bash wtmg completion)
+```
 
 ## Workspace Integrations
 

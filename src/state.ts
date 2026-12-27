@@ -111,6 +111,19 @@ function readStateUnlocked(): Worktree[] {
   }
 }
 
+/**
+ * Lists worktree names for shell completion. Unlike `readState`, this never logs, writes state, or
+ * calls a workspace provider: stdout is parsed by the shell, and it runs on every tab press.
+ */
+export function getWorktreeNames(): string[] {
+  try {
+    const worktrees = JSON.parse(fs.readFileSync(STATE_FILE_PATH, 'utf-8')) as Worktree[];
+    return worktrees.filter(wt => fs.existsSync(wt.path)).map(wt => wt.name);
+  } catch (error) {
+    return [];
+  }
+}
+
 export function writeState(worktrees: Worktree[]): void {
   try {
     const configDir = path.dirname(STATE_FILE_PATH);
