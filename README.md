@@ -101,6 +101,7 @@ Once installed, you can use the `wtmg` command to manage your worktrees.
 
 `wtmg` can complete commands, options, and the names of existing worktrees. For example,
 `wtmg delete my-<TAB>` completes to `wtmg delete my-feature`.
+If several names match, Tab completes their shared prefix and lists the matches.
 
 Add the line for your shell to its startup file, then open a new terminal:
 

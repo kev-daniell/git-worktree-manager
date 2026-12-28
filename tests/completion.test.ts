@@ -66,4 +66,20 @@ describe('Tab completion', () => {
     complete('delete', '');
     expect(fs.readFileSync(stateFile, 'utf-8')).toBe(before);
   });
+
+  function script(shell: string): string {
+    return spawnSync(process.execPath, [RUN_PATH, 'completion'], {
+      env: { ...process.env, HOME: home, SHELL: shell, ZSH_NAME: '' },
+      encoding: 'utf-8',
+    }).stdout;
+  }
+
+  it('prints a zsh script that only inserts the shared prefix of ambiguous names', () => {
+    expect(script('/bin/zsh')).toContain('compdef _wtmg_completions wtmg');
+    expect(script('/bin/zsh')).toContain('compstate[insert]=unambiguous');
+  });
+
+  it('prints a bash script for bash', () => {
+    expect(script('/bin/bash')).toContain('complete -o bashdefault');
+  });
 });
